@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: wordpress.org
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: WordPress.org plugin readme/assets update
         uses: 10up/action-wordpress-plugin-asset-update@stable
