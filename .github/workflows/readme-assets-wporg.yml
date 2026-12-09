@@ -1,0 +1,34 @@
+name: Update readme/assets on WordPress.org
+
+# Pushes only readme.txt and .wordpress-org/ to SVN (trunk + current stable tag),
+# so things like "Tested up to" can be updated without releasing a new version.
+#
+# If any plugin code differs from what is in SVN (e.g. a release commit pushed
+# before its tag), the action stops without committing anything. Code releases
+# still go through deploy-wporg.yml by pushing a version tag.
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'readme.txt'
+      - '.wordpress-org/**'
+  workflow_dispatch:
+
+jobs:
+  update:
+    name: Push readme/assets to WordPress.org SVN
+    runs-on: ubuntu-latest
+    environment: wordpress.org
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: WordPress.org plugin readme/assets update
+        uses: 10up/action-wordpress-plugin-asset-update@stable
+        env:
+          SVN_USERNAME: ${{ secrets.WPORG_USER }}
+          SVN_PASSWORD: ${{ secrets.WPORG_PASSWORD }}
+          SLUG: arreluna-countdown-visibility-switcher
+          ASSETS_DIR: .wordpress-org
+          IGNORE_OTHER_FILES: false
