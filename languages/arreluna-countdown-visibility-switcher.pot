@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-18T09:11:58+00:00\n"
+"POT-Creation-Date: 2026-12-18T11:28:59+00:00\n"
 "Project-Id-Version: Arreluna – Countdown Visibility Switcher 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/arreluna-countdown-visibility-switcher\n"
 "X-Domain: arreluna-countdown-visibility-switcher\n"
@@ -57,30 +57,30 @@ msgid "Edit Countdown"
 msgstr ""
 
 #: includes/class-acvs-post-type.php:76
-#: includes/class-acvs-post-type.php:198
-#: includes/class-acvs-post-type.php:210
-#: includes/class-acvs-post-type.php:345
+#: includes/class-acvs-post-type.php:231
+#: includes/class-acvs-post-type.php:243
+#: includes/class-acvs-post-type.php:378
 msgid "Days"
 msgstr ""
 
 #: includes/class-acvs-post-type.php:77
-#: includes/class-acvs-post-type.php:199
-#: includes/class-acvs-post-type.php:211
-#: includes/class-acvs-post-type.php:346
+#: includes/class-acvs-post-type.php:232
+#: includes/class-acvs-post-type.php:244
+#: includes/class-acvs-post-type.php:379
 msgid "Hours"
 msgstr ""
 
 #: includes/class-acvs-post-type.php:78
-#: includes/class-acvs-post-type.php:200
-#: includes/class-acvs-post-type.php:212
-#: includes/class-acvs-post-type.php:347
+#: includes/class-acvs-post-type.php:233
+#: includes/class-acvs-post-type.php:245
+#: includes/class-acvs-post-type.php:380
 msgid "Minutes"
 msgstr ""
 
 #: includes/class-acvs-post-type.php:79
-#: includes/class-acvs-post-type.php:201
-#: includes/class-acvs-post-type.php:213
-#: includes/class-acvs-post-type.php:348
+#: includes/class-acvs-post-type.php:234
+#: includes/class-acvs-post-type.php:246
+#: includes/class-acvs-post-type.php:381
 msgid "Seconds"
 msgstr ""
 
@@ -92,351 +92,397 @@ msgstr ""
 msgid "Shortcode and classes"
 msgstr ""
 
-#: includes/class-acvs-post-type.php:108
-msgid "This countdown has no valid end date and time, so it is not shown on your site. Set a date and save it again."
-msgstr ""
-
-#: includes/class-acvs-post-type.php:115
+#: includes/class-acvs-post-type.php:112
 msgid "Evergreen countdown reset. You do not need to save this countdown again. If your site uses a page cache, clear it so visitors get the new timer. Pages that are already open change when they are reloaded."
 msgstr ""
 
-#: includes/class-acvs-post-type.php:122
-msgid "Configure the timer, choose what happens when it expires, and customize the visible units for this countdown."
-msgstr ""
-
-#: includes/class-acvs-post-type.php:124
-msgid "Timer"
-msgstr ""
-
 #: includes/class-acvs-post-type.php:126
-#: includes/class-acvs-post-type.php:364
-msgid "Status"
+msgid "This countdown has no valid end date and time, so it is not shown on your site. Set a date and save it again."
 msgstr ""
 
-#: includes/class-acvs-post-type.php:129
-#: includes/class-acvs-post-type.php:380
-msgid "Active"
-msgstr ""
-
-#: includes/class-acvs-post-type.php:130
-#: includes/class-acvs-post-type.php:380
-msgid "Inactive"
-msgstr ""
-
+#. translators: %s: date and time when the countdown will really end.
 #: includes/class-acvs-post-type.php:132
-msgid "Inactive countdowns do not render on the frontend, but their settings are kept."
+#, php-format
+msgid "The selected end time does not exist because the clocks change that day. This countdown ends at %s."
 msgstr ""
 
 #: includes/class-acvs-post-type.php:136
-msgid "Countdown type"
+msgid "The evergreen duration is zero, so visitors get a one-hour countdown. Set a duration and save it again."
 msgstr ""
 
-#: includes/class-acvs-post-type.php:139
-#: includes/class-acvs-post-type.php:374
-msgid "Evergreen"
-msgstr ""
-
-#: includes/class-acvs-post-type.php:140
-msgid "Fixed date and time"
-msgstr ""
-
-#: includes/class-acvs-post-type.php:142
-msgid "Evergreen starts individually for each visitor and stores the expiration in that visitor's browser."
-msgstr ""
-
-#: includes/class-acvs-post-type.php:143
-msgid "Fixed date and time ends at the same moment for everyone, using the WordPress site timezone."
-msgstr ""
-
-#: includes/class-acvs-post-type.php:147
-msgid "Evergreen duration"
-msgstr ""
-
-#: includes/class-acvs-post-type.php:149
-msgid "days"
-msgstr ""
-
-#: includes/class-acvs-post-type.php:150
-msgid "hours"
-msgstr ""
-
-#: includes/class-acvs-post-type.php:151
-msgid "minutes"
-msgstr ""
-
-#: includes/class-acvs-post-type.php:152
-msgid "seconds"
-msgstr ""
-
-#: includes/class-acvs-post-type.php:153
-msgid "The private browser storage key is generated automatically and is not editable."
+#: includes/class-acvs-post-type.php:155
+msgid "Configure the timer, choose what happens when it expires, and customize the visible units for this countdown."
 msgstr ""
 
 #: includes/class-acvs-post-type.php:157
-msgid "End date and time"
+msgid "Timer"
 msgstr ""
 
-#: includes/class-acvs-post-type.php:160
-msgid "Uses the WordPress site timezone."
+#: includes/class-acvs-post-type.php:159
+#: includes/class-acvs-post-type.php:397
+msgid "Status"
+msgstr ""
+
+#: includes/class-acvs-post-type.php:162
+#: includes/class-acvs-post-type.php:413
+msgid "Active"
 msgstr ""
 
 #: includes/class-acvs-post-type.php:163
-msgid "Expiration behavior"
-msgstr ""
-
-#: includes/class-acvs-post-type.php:163
-msgid "Use visibility classes when the page should stay accessible after expiration. Use immediate redirect when expired visitors should not stay on the current page."
+#: includes/class-acvs-post-type.php:413
+msgid "Inactive"
 msgstr ""
 
 #: includes/class-acvs-post-type.php:165
-msgid "Action when expired"
-msgstr ""
-
-#: includes/class-acvs-post-type.php:168
-msgid "Show/hide content with classes"
+msgid "Inactive countdowns do not render on the frontend, but their settings are kept."
 msgstr ""
 
 #: includes/class-acvs-post-type.php:169
-msgid "Redirect immediately to a URL"
+msgid "Countdown type"
 msgstr ""
 
-#: includes/class-acvs-post-type.php:171
-msgid "Visibility mode toggles the generated before/after classes. Redirect mode sends expired visitors to the URL below immediately."
+#: includes/class-acvs-post-type.php:172
+#: includes/class-acvs-post-type.php:407
+msgid "Evergreen"
+msgstr ""
+
+#: includes/class-acvs-post-type.php:173
+msgid "Fixed date and time"
 msgstr ""
 
 #: includes/class-acvs-post-type.php:175
-msgid "Redirect URL"
+msgid "Evergreen starts individually for each visitor and stores the expiration in that visitor's browser."
 msgstr ""
 
-#: includes/class-acvs-post-type.php:177
-msgid "Expired visitors are redirected with no delay."
+#: includes/class-acvs-post-type.php:176
+msgid "Fixed date and time ends at the same moment for everyone, using the WordPress site timezone."
 msgstr ""
 
 #: includes/class-acvs-post-type.php:179
-msgid "Redirect mode is selected, but no Redirect URL is set. Visitors will not be redirected until you add a valid URL."
+msgid "Set a duration longer than zero."
+msgstr ""
+
+#: includes/class-acvs-post-type.php:180
+msgid "Evergreen duration"
+msgstr ""
+
+#: includes/class-acvs-post-type.php:182
+msgid "days"
+msgstr ""
+
+#: includes/class-acvs-post-type.php:183
+msgid "hours"
 msgstr ""
 
 #: includes/class-acvs-post-type.php:184
-msgid "Countdown after expiration"
+msgid "minutes"
 msgstr ""
 
-#: includes/class-acvs-post-type.php:187
-msgid "Keep visible at 00:00:00"
+#: includes/class-acvs-post-type.php:185
+msgid "seconds"
 msgstr ""
 
-#: includes/class-acvs-post-type.php:188
-msgid "Hide countdown"
+#: includes/class-acvs-post-type.php:186
+msgid "The private browser storage key is generated automatically and is not editable."
 msgstr ""
 
 #: includes/class-acvs-post-type.php:190
-msgid "This option only affects the countdown display itself. Before/after content and redirects still run normally."
+msgid "End date and time"
 msgstr ""
 
 #: includes/class-acvs-post-type.php:193
-msgid "Display"
+msgid "Uses the WordPress site timezone."
 msgstr ""
 
-#: includes/class-acvs-post-type.php:195
-msgid "Units"
+#: includes/class-acvs-post-type.php:196
+msgid "Expiration behavior"
 msgstr ""
 
-#: includes/class-acvs-post-type.php:203
-msgid "At least one unit must remain enabled. If all are unchecked, hours, minutes, and seconds are restored automatically."
+#: includes/class-acvs-post-type.php:196
+msgid "Use visibility classes when the page should stay accessible after expiration. Use immediate redirect when expired visitors should not stay on the current page."
 msgstr ""
 
-#: includes/class-acvs-post-type.php:207
-msgid "Labels"
+#: includes/class-acvs-post-type.php:198
+msgid "Action when expired"
+msgstr ""
+
+#: includes/class-acvs-post-type.php:201
+msgid "Show/hide content with classes"
+msgstr ""
+
+#: includes/class-acvs-post-type.php:202
+msgid "Redirect immediately to a URL"
+msgstr ""
+
+#: includes/class-acvs-post-type.php:204
+msgid "Visibility mode toggles the generated before/after classes. Redirect mode sends expired visitors to the URL below immediately."
+msgstr ""
+
+#: includes/class-acvs-post-type.php:208
+msgid "Redirect URL"
 msgstr ""
 
 #: includes/class-acvs-post-type.php:210
-msgid "Days label"
-msgstr ""
-
-#: includes/class-acvs-post-type.php:211
-msgid "Hours label"
+msgid "Expired visitors are redirected with no delay."
 msgstr ""
 
 #: includes/class-acvs-post-type.php:212
-msgid "Minutes label"
+msgid "Redirect mode is selected, but no Redirect URL is set. Visitors will not be redirected until you add a valid URL."
 msgstr ""
 
-#: includes/class-acvs-post-type.php:213
-msgid "Seconds label"
+#: includes/class-acvs-post-type.php:217
+msgid "Countdown after expiration"
 msgstr ""
 
-#: includes/class-acvs-post-type.php:215
-msgid "Labels are specific to this countdown, so each campaign can use its own language or wording."
+#: includes/class-acvs-post-type.php:220
+msgid "Keep visible at 00:00:00"
 msgstr ""
 
-#: includes/class-acvs-post-type.php:224
-msgid "Save this countdown to generate its shortcode and classes."
+#: includes/class-acvs-post-type.php:221
+msgid "Hide countdown"
 msgstr ""
 
-#: includes/class-acvs-post-type.php:241
-msgid "1. Add the countdown shortcode"
+#: includes/class-acvs-post-type.php:223
+msgid "This option only affects the countdown display itself. Before/after content and redirects still run normally."
+msgstr ""
+
+#: includes/class-acvs-post-type.php:226
+msgid "Display"
+msgstr ""
+
+#: includes/class-acvs-post-type.php:228
+msgid "Units"
+msgstr ""
+
+#: includes/class-acvs-post-type.php:236
+msgid "At least one unit must remain enabled. If all are unchecked, hours, minutes, and seconds are restored automatically."
+msgstr ""
+
+#: includes/class-acvs-post-type.php:240
+msgid "Labels"
 msgstr ""
 
 #: includes/class-acvs-post-type.php:243
-msgid "Paste this shortcode wherever you want the timer to appear."
+msgid "Days label"
+msgstr ""
+
+#: includes/class-acvs-post-type.php:244
+msgid "Hours label"
+msgstr ""
+
+#: includes/class-acvs-post-type.php:245
+msgid "Minutes label"
+msgstr ""
+
+#: includes/class-acvs-post-type.php:246
+msgid "Seconds label"
 msgstr ""
 
 #: includes/class-acvs-post-type.php:248
+msgid "Labels are specific to this countdown, so each campaign can use its own language or wording."
+msgstr ""
+
+#: includes/class-acvs-post-type.php:257
+msgid "Save this countdown to generate its shortcode and classes."
+msgstr ""
+
+#: includes/class-acvs-post-type.php:274
+msgid "1. Add the countdown shortcode"
+msgstr ""
+
+#: includes/class-acvs-post-type.php:276
+msgid "Paste this shortcode wherever you want the timer to appear."
+msgstr ""
+
+#: includes/class-acvs-post-type.php:281
 msgid "2. Show content before expiration"
 msgstr ""
 
-#: includes/class-acvs-post-type.php:250
+#: includes/class-acvs-post-type.php:283
 msgid "Add this class to buttons, sections, rows, columns, or blocks that should be visible before the countdown ends."
 msgstr ""
 
-#: includes/class-acvs-post-type.php:252
+#: includes/class-acvs-post-type.php:285
 msgid "3. Show content after expiration"
 msgstr ""
 
-#: includes/class-acvs-post-type.php:254
+#: includes/class-acvs-post-type.php:287
 msgid "Add this class to the alternative content that should appear after the countdown ends."
 msgstr ""
 
-#: includes/class-acvs-post-type.php:258
+#: includes/class-acvs-post-type.php:291
 msgid "HTML example"
 msgstr ""
 
-#: includes/class-acvs-post-type.php:260
+#: includes/class-acvs-post-type.php:293
 msgid "In page builders, use only the class names. You do not need to paste this HTML unless you are editing custom markup."
 msgstr ""
 
-#: includes/class-acvs-post-type.php:265
+#: includes/class-acvs-post-type.php:298
 msgid "Expiration action"
 msgstr ""
 
-#: includes/class-acvs-post-type.php:266
+#: includes/class-acvs-post-type.php:299
 msgid "This countdown is set to redirect expired visitors immediately. CSS visibility classes are only needed when using the show/hide content action."
 msgstr ""
 
-#: includes/class-acvs-post-type.php:268
+#: includes/class-acvs-post-type.php:301
 msgid "Redirect URL:"
 msgstr ""
 
-#: includes/class-acvs-post-type.php:270
+#: includes/class-acvs-post-type.php:303
 msgid "Redirect mode is selected, but no Redirect URL is set yet."
 msgstr ""
 
-#: includes/class-acvs-post-type.php:277
+#: includes/class-acvs-post-type.php:310
 msgid "Evergreen reset"
 msgstr ""
 
-#: includes/class-acvs-post-type.php:278
+#: includes/class-acvs-post-type.php:311
 msgid "Use this only when you want every visitor to start a new evergreen countdown. It changes the internal browser storage key version, which visitors receive the next time they load the page. If your site uses a page cache, clear it after resetting."
 msgstr ""
 
-#: includes/class-acvs-post-type.php:279
+#: includes/class-acvs-post-type.php:312
 msgid "Important:"
 msgstr ""
 
-#: includes/class-acvs-post-type.php:279
+#: includes/class-acvs-post-type.php:312
 msgid "Save your changes before resetting. Resetting does not save the countdown settings."
 msgstr ""
 
-#: includes/class-acvs-post-type.php:280
+#: includes/class-acvs-post-type.php:313
 msgid "Current version:"
 msgstr ""
 
-#: includes/class-acvs-post-type.php:281
-msgid "This will reset the evergreen countdown immediately. Unsaved changes on this edit screen will not be saved. Save the countdown first if you changed any settings. Continue?"
+#: includes/class-acvs-post-type.php:314
+msgid "This will reset the evergreen countdown for all visitors the next time they load the page. Unsaved changes on this edit screen will not be saved. Save the countdown first if you changed any settings. Continue?"
 msgstr ""
 
-#: includes/class-acvs-post-type.php:281
+#: includes/class-acvs-post-type.php:314
 msgid "Reset evergreen timer now"
 msgstr ""
 
-#: includes/class-acvs-post-type.php:361
+#: includes/class-acvs-post-type.php:394
 msgid "Shortcode"
 msgstr ""
 
-#: includes/class-acvs-post-type.php:362
+#: includes/class-acvs-post-type.php:395
 msgid "Type"
 msgstr ""
 
-#: includes/class-acvs-post-type.php:363
+#: includes/class-acvs-post-type.php:396
 msgid "Action"
 msgstr ""
 
-#: includes/class-acvs-post-type.php:374
+#: includes/class-acvs-post-type.php:407
 msgid "Fixed date"
 msgstr ""
 
-#: includes/class-acvs-post-type.php:377
+#: includes/class-acvs-post-type.php:410
 msgid "Redirect"
 msgstr ""
 
-#: includes/class-acvs-post-type.php:377
+#: includes/class-acvs-post-type.php:410
 msgid "Show/hide"
 msgstr ""
 
-#: includes/class-acvs-post-type.php:391
+#: includes/class-acvs-post-type.php:424
 msgid "This will reset the evergreen countdown for all visitors the next time they load the page. If your site uses a page cache, clear it afterwards. Continue?"
 msgstr ""
 
-#: includes/class-acvs-post-type.php:391
+#: includes/class-acvs-post-type.php:424
 msgid "Reset evergreen timer"
 msgstr ""
 
-#: includes/class-acvs-post-type.php:400
+#: includes/class-acvs-post-type.php:433
 msgid "Invalid countdown."
 msgstr ""
 
-#: includes/class-acvs-post-type.php:404
+#: includes/class-acvs-post-type.php:437
 msgid "You are not allowed to reset this countdown."
 msgstr ""
 
-#: includes/class-acvs-settings.php:38
-#: includes/class-acvs-settings.php:80
+#: includes/class-acvs-settings.php:71
+#: includes/class-acvs-settings.php:199
 msgid "Countdown Styles"
 msgstr ""
 
-#: includes/class-acvs-settings.php:39
+#: includes/class-acvs-settings.php:72
 msgid "Styles"
 msgstr ""
 
-#: includes/class-acvs-settings.php:84
-msgid "Font family"
+#: includes/class-acvs-settings.php:132
+msgid "Desktop"
 msgstr ""
 
-#: includes/class-acvs-settings.php:85
-msgid "Block background"
+#: includes/class-acvs-settings.php:133
+msgid "Tablet"
 msgstr ""
 
-#: includes/class-acvs-settings.php:86
-msgid "Block text color"
+#: includes/class-acvs-settings.php:133
+msgid "Screens up to 768 px wide."
 msgstr ""
 
-#: includes/class-acvs-settings.php:87
-msgid "Expired background"
+#: includes/class-acvs-settings.php:134
+msgid "Mobile"
 msgstr ""
 
-#: includes/class-acvs-settings.php:88
-msgid "Expired text color"
+#: includes/class-acvs-settings.php:134
+msgid "Screens up to 480 px wide."
 msgstr ""
 
-#: includes/class-acvs-settings.php:89
+#: includes/class-acvs-settings.php:137
 msgid "Border radius"
 msgstr ""
 
-#: includes/class-acvs-settings.php:90
+#: includes/class-acvs-settings.php:138
 msgid "Block size"
 msgstr ""
 
-#: includes/class-acvs-settings.php:91
+#: includes/class-acvs-settings.php:139
+msgid "width"
+msgstr ""
+
+#: includes/class-acvs-settings.php:140
+msgid "height"
+msgstr ""
+
+#: includes/class-acvs-settings.php:142
 msgid "Gap"
 msgstr ""
 
-#: includes/class-acvs-settings.php:92
-msgid "Font sizes"
+#: includes/class-acvs-settings.php:143
+msgid "Number font size"
 msgstr ""
 
-#: includes/class-acvs-settings.php:92
-msgid "Number"
+#: includes/class-acvs-settings.php:144
+msgid "Label font size"
 msgstr ""
 
-#: includes/class-acvs-settings.php:92
-msgid "Label"
+#: includes/class-acvs-settings.php:147
+msgid "Sizes"
+msgstr ""
+
+#: includes/class-acvs-settings.php:191
+msgid "If the blocks do not fit in one row, the last ones move to the next row. Empty a field to go back to its default value."
+msgstr ""
+
+#: includes/class-acvs-settings.php:203
+msgid "Font family"
+msgstr ""
+
+#: includes/class-acvs-settings.php:204
+msgid "Block background"
+msgstr ""
+
+#: includes/class-acvs-settings.php:205
+msgid "Block text color"
+msgstr ""
+
+#: includes/class-acvs-settings.php:206
+msgid "Expired background"
+msgstr ""
+
+#: includes/class-acvs-settings.php:207
+msgid "Expired text color"
 msgstr ""

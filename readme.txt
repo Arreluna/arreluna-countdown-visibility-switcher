@@ -156,7 +156,9 @@ The countdown is not shown and never counts as expired: the "before" content sta
 
 = Can I use a countdown in content that loads later, such as a popup? =
 
-Yes. If the countdown is added to the page after it has loaded, call `window.acvsInitCountdowns()` in JavaScript to start it. Countdowns that are already running are not affected.
+Yes. After the new content is added to the page, call `window.acvsInitCountdowns()` in JavaScript. It starts new countdowns and updates new before/after content, without restarting the countdowns that are already running.
+
+The plugin only loads its files on pages that contain a countdown shortcode. If the only countdown is in the content that loads later, load the files yourself by calling `ACVS_Assets::enqueue_frontend()` in PHP, on the `wp_enqueue_scripts` action.
 
 = What happens to my countdowns if I delete the plugin? =
 
@@ -168,7 +170,7 @@ Yes. The plugin generates simple CSS classes, so it works with builders that all
 
 = Can I customize the countdown design? =
 
-Yes. Go to Countdowns > Styles to configure the global frontend style settings.
+Yes. Go to Countdowns > Styles to configure the global frontend style settings, including different sizes for desktop, tablets and mobile.
 
 = Does the plugin collect data? =
 
@@ -192,13 +194,19 @@ For evergreen countdowns, the plugin stores the expiration timestamp in the visi
 = 1.1.0 =
 * Fixed: the time of hidden units is now added to the next smaller visible unit, so a 48-hour countdown without days no longer starts at 00:00:00.
 * Fixed: content shown after expiration keeps its own layout (flex, grid, inline-block) instead of being forced to block.
-* Fixed: the mobile styles now apply. On small screens, blocks shrink to 90px and 70px unless you set a smaller size.
+* Fixed: the styles for small screens now apply.
+* Added: border radius, block size, gap and font sizes can be set separately for desktop, tablets and mobile. By default, blocks are 100px on tablets and 80px on mobile. Smaller sizes you had already set are kept.
 * Fixed: a fixed-date countdown without a valid date no longer expires immediately. The date is now required, and the edit screen warns if it is missing.
+* Fixed: content hidden by your theme or page builder, for example on mobile, is no longer forced to show when the countdown expires.
+* Fixed: sites in subdirectories of the same domain no longer share evergreen timers. Timers already started are kept.
+* Fixed: an evergreen duration of zero can no longer be saved without notice.
 * Fixed: countdowns start even if an optimization plugin delays JavaScript until after the page has loaded.
 * Fixed: page builder edit mode is only detected for logged-in users who can edit posts.
 * Changed: deleting the plugin now also deletes its countdowns, on all sites of a multisite network.
 * Improved: screen readers no longer announce the countdown every second.
 * Improved: before/after content is only updated when the countdown expires, not every second.
+* Added: `window.acvsInitCountdowns()` for countdowns and before/after content added after the page has loaded.
+* Added: warning when the end time does not exist because of a daylight saving time change.
 * Improved: clearer information about resets and page cache, and updated translation template.
 
 = 1.0.1 =

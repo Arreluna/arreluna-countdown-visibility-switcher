@@ -46,7 +46,7 @@ body:not(.acvs-builder-edit) [class*="acvs-after-"]:not(.acvs-is-visible) {
 
 /*
  * Values from Countdowns > Styles. They use !important so themes cannot override
- * them, so the responsive rules below need it too.
+ * them. ACVS_Assets::inline_css() changes the size variables on tablets and mobile.
  */
 .acvs-countdown .acvs-countdown__wrapper {
 	gap: var(--acvs-gap, 16px) !important;
@@ -75,34 +75,14 @@ body:not(.acvs-builder-edit) [class*="acvs-after-"]:not(.acvs-is-visible) {
 }
 
 @media (max-width: 768px) {
-	.acvs-countdown .acvs-countdown__block {
-		width: min(var(--acvs-block-width, 120px), 90px) !important;
-		height: min(var(--acvs-block-height, 120px), 90px) !important;
+	.acvs-countdown__block {
 		gap: 5px;
-	}
-
-	.acvs-countdown .acvs-countdown__label {
-		font-size: min(var(--acvs-label-size, 14px), 13px) !important;
 	}
 }
 
 @media (max-width: 480px) {
-	.acvs-countdown .acvs-countdown__wrapper {
-		gap: min(var(--acvs-gap, 16px), 10px) !important;
-	}
-
-	.acvs-countdown .acvs-countdown__block {
-		width: min(var(--acvs-block-width, 120px), 70px) !important;
-		height: min(var(--acvs-block-height, 120px), 70px) !important;
+	.acvs-countdown__block {
 		gap: 0;
 		padding: 0;
-	}
-
-	.acvs-countdown .acvs-countdown__number {
-		font-size: min(var(--acvs-number-size, 28px), 26px) !important;
-	}
-
-	.acvs-countdown .acvs-countdown__label {
-		font-size: min(var(--acvs-label-size, 14px), 11px) !important;
 	}
 }

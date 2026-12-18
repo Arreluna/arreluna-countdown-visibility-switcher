@@ -8,6 +8,9 @@
 		['seconds', 1]
 	];
 
+	// One entry per started countdown: { config, expired }.
+	var timers = [];
+
 	function pad(value) {
 		return String(Math.max(0, value)).padStart(2, '0');
 	}
@@ -25,6 +28,13 @@
 				return stored;
 			}
 
+			// Timers started before 1.1.0 used a key without the site identifier.
+			stored = parseInt(window.localStorage.getItem(config.legacyStorageKey), 10);
+			if (stored > 0) {
+				window.localStorage.setItem(config.storageKey, String(stored));
+				return stored;
+			}
+
 			var expiration = now + (parseInt(config.duration || 3600, 10) * 1000);
 			window.localStorage.setItem(config.storageKey, String(expiration));
 			return expiration;
@@ -33,33 +43,43 @@
 		}
 	}
 
-	// Drops an author-set inline "display: none" so the element can be shown.
+	// Drops an author-set inline "display: none" so the element can be shown,
+	// but never the one set below by a countdown that has expired.
 	function clearInlineNone(item) {
-		if (item.style.getPropertyValue('display') === 'none') {
+		if (!item.acvsHidden && item.style.getPropertyValue('display') === 'none') {
 			item.style.removeProperty('display');
 		}
 	}
 
 	// "After" items are hidden by the stylesheet until they get .acvs-is-visible,
-	// so their own display value (flex, grid, inline-block...) is never replaced.
+	// so their own display value (flex, grid, inline-block...) is never replaced and
+	// other rules that hide them, such as "hide on mobile", keep working.
 	function showBeforeItems(config) {
 		document.querySelectorAll('.' + config.beforeClass).forEach(clearInlineNone);
 	}
 
 	function showAfterItems(config) {
 		document.querySelectorAll('.' + config.beforeClass).forEach(function (item) {
+			item.acvsHidden = true;
 			item.style.setProperty('display', 'none', 'important');
 		});
 
 		document.querySelectorAll('.' + config.afterClass).forEach(function (item) {
 			clearInlineNone(item);
 			item.classList.add('acvs-is-visible');
-
-			// Last resort when other CSS (custom or cached) still hides the item.
-			if (window.getComputedStyle(item).display === 'none') {
-				item.style.setProperty('display', 'block', 'important');
-			}
 		});
+	}
+
+	function syncContent(timer) {
+		if (timer.config.action !== 'visibility') {
+			return;
+		}
+
+		if (timer.expired) {
+			showAfterItems(timer.config);
+		} else {
+			showBeforeItems(timer.config);
+		}
 	}
 
 	function normalizeUrl(url) {
@@ -97,13 +117,13 @@
 		});
 	}
 
-	function expire(container, config) {
+	function expire(container, timer) {
+		var config = timer.config;
+
+		timer.expired = true;
 		container.classList.add('acvs-countdown--expired');
 		render(container, 0);
-
-		if (config.action === 'visibility') {
-			showAfterItems(config);
-		}
+		syncContent(timer);
 
 		if (config.expiredDisplay === 'hide') {
 			container.classList.add('acvs-countdown--hidden');
@@ -138,6 +158,7 @@
 			return;
 		}
 
+		var timer = { config: config, expired: false };
 		var interval;
 
 		function tick() {
@@ -145,21 +166,23 @@
 
 			if (remaining <= 0) {
 				window.clearInterval(interval);
-				expire(container, config);
+				expire(container, timer);
 				return;
 			}
 
 			render(container, remaining);
 		}
 
-		if (config.action === 'visibility') {
-			showBeforeItems(config);
-		}
+		timers.push(timer);
+		syncContent(timer);
 		interval = window.setInterval(tick, 1000);
 		tick();
 	}
 
+	// Starts new countdowns and applies the current state of the running or expired
+	// ones to before/after content added since the last call.
 	function initAll() {
+		timers.forEach(syncContent);
 		document.querySelectorAll('.acvs-countdown[data-acvs-config]').forEach(initCountdown);
 	}
 

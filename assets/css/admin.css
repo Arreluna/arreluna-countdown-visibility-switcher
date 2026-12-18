@@ -52,3 +52,133 @@
 		grid-template-columns: 1fr;
 	}
 }
+
+.acvs-sizes {
+	overflow-x: auto;
+}
+
+.acvs-sizes table {
+	border-collapse: collapse;
+}
+
+/* Same look as the rows of the core .form-table above. */
+.acvs-sizes th,
+.acvs-sizes td {
+	min-width: 180px;
+	padding: 15px 10px;
+	font-size: 14px;
+	line-height: 1.3;
+	text-align: left;
+	vertical-align: middle;
+	white-space: nowrap;
+}
+
+.acvs-sizes th {
+	color: #1d2327;
+	font-weight: 600;
+}
+
+.acvs-sizes tbody th {
+	min-width: 200px;
+	padding: 20px 10px 20px 0;
+}
+
+.acvs-sizes thead th,
+.acvs-sizes thead td {
+	padding-top: 5px;
+	padding-bottom: 5px;
+	vertical-align: top;
+}
+
+.acvs-sizes thead .description {
+	margin: 4px 0 0;
+	font-weight: 400;
+}
+
+/* Narrow desktop windows: tighter columns so they fit next to the admin menu. */
+@media (min-width: 783px) and (max-width: 1020px) {
+	.acvs-sizes thead th,
+	.acvs-sizes thead td,
+	.acvs-sizes tbody td {
+		min-width: 0;
+		padding-right: 5px;
+	}
+
+	.acvs-sizes thead .description {
+		white-space: normal;
+	}
+
+	.acvs-sizes input.small-text {
+		width: 55px;
+	}
+}
+
+/* Tablets: each label goes above its three fields, as core does with .form-table. */
+@media (max-width: 782px) {
+	.acvs-sizes table,
+	.acvs-sizes thead,
+	.acvs-sizes tbody {
+		display: block;
+	}
+
+	.acvs-sizes tr {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+	}
+
+	.acvs-sizes thead td {
+		display: none;
+	}
+
+	.acvs-sizes th,
+	.acvs-sizes td {
+		min-width: 0;
+		padding: 5px 10px 5px 0;
+	}
+
+	.acvs-sizes tbody th {
+		grid-column: 1 / -1;
+		min-width: 0;
+		padding: 15px 0 0;
+	}
+
+	.acvs-sizes input.small-text {
+		margin-left: 1px;
+	}
+}
+
+/* Phones: one field per line, with the device name in front. */
+@media (max-width: 600px) {
+	.acvs-sizes tr {
+		display: block;
+	}
+
+	.acvs-sizes th,
+	.acvs-sizes td {
+		display: block;
+	}
+
+	.acvs-sizes thead th {
+		display: flex;
+		align-items: baseline;
+	}
+
+	.acvs-sizes thead th:nth-child(2) {
+		display: none;
+	}
+
+	.acvs-sizes thead th,
+	.acvs-sizes tbody td::before {
+		font-size: 14px;
+	}
+
+	.acvs-sizes thead .description {
+		margin: 0 0 0 10px;
+	}
+
+	.acvs-sizes tbody td::before {
+		content: attr(data-device);
+		display: inline-block;
+		width: 80px;
+	}
+}

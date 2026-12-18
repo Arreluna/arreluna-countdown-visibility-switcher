@@ -82,12 +82,6 @@ class ACVS_Assets {
 		$block_color      = ! empty( $options['block_color'] ) ? $options['block_color'] : '#000000';
 		$expired_bg       = ! empty( $options['expired_bg'] ) ? $options['expired_bg'] : '#eae6d9';
 		$expired_color    = ! empty( $options['expired_color'] ) ? $options['expired_color'] : '#000000';
-		$border_radius    = absint( $options['border_radius'] );
-		$block_width      = absint( $options['block_width'] );
-		$block_height     = absint( $options['block_height'] );
-		$gap              = absint( $options['gap'] );
-		$number_font_size = absint( $options['number_font_size'] );
-		$label_font_size  = absint( $options['label_font_size'] );
 
 		$css = ':root{' .
 			'--acvs-font-family:' . $font_family . ';' .
@@ -95,14 +89,30 @@ class ACVS_Assets {
 			'--acvs-block-color:' . $block_color . ';' .
 			'--acvs-expired-bg:' . $expired_bg . ';' .
 			'--acvs-expired-color:' . $expired_color . ';' .
-			'--acvs-radius:' . $border_radius . 'px;' .
-			'--acvs-block-width:' . $block_width . 'px;' .
-			'--acvs-block-height:' . $block_height . 'px;' .
-			'--acvs-gap:' . $gap . 'px;' .
-			'--acvs-number-size:' . $number_font_size . 'px;' .
-			'--acvs-label-size:' . $label_font_size . 'px;' .
+			self::size_vars( $options, '' ) .
 		'}';
 
+		// The same variables change with the screen, so the stylesheet only uses one name per size.
+		$css .= '@media (max-width:768px){:root{' . self::size_vars( $options, '_tablet' ) . '}}';
+		$css .= '@media (max-width:480px){:root{' . self::size_vars( $options, '_mobile' ) . '}}';
+
+		return $css;
+	}
+
+	private static function size_vars( $options, $suffix ) {
+		$vars = array(
+			'radius'       => 'border_radius',
+			'block-width'  => 'block_width',
+			'block-height' => 'block_height',
+			'gap'          => 'gap',
+			'number-size'  => 'number_font_size',
+			'label-size'   => 'label_font_size',
+		);
+
+		$css = '';
+		foreach ( $vars as $name => $key ) {
+			$css .= '--acvs-' . $name . ':' . absint( $options[ $key . $suffix ] ) . 'px;';
+		}
 		return $css;
 	}
 }

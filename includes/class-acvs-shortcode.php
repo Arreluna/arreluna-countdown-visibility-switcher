@@ -28,7 +28,7 @@ class ACVS_Shortcode {
 		}
 
 		ACVS_Assets::enqueue_frontend();
-		$duration = absint( $meta['days'] ) * DAY_IN_SECONDS + absint( $meta['hours'] ) * HOUR_IN_SECONDS + absint( $meta['minutes'] ) * MINUTE_IN_SECONDS + absint( $meta['seconds'] );
+		$duration = ACVS_Post_Type::get_duration( $meta );
 		if ( $duration < 1 ) {
 			$duration = HOUR_IN_SECONDS;
 		}
@@ -44,17 +44,22 @@ class ACVS_Shortcode {
 			$fixed_ts = $dt->getTimestamp() * 1000;
 		}
 
+		// Sites in subdirectories share the browser storage of their domain, so the key includes the site path.
+		$site_path   = untrailingslashit( (string) wp_parse_url( get_option( 'home' ), PHP_URL_PATH ) );
+		$storage_key = $post_id . '_v' . absint( $meta['storage_version'] );
+
 		$config = array(
-			'id'             => $post_id,
-			'mode'           => $meta['mode'],
-			'duration'       => $duration,
-			'fixedTimestamp' => $fixed_ts,
-			'action'         => $meta['action'],
-			'redirectUrl'    => $meta['redirect_url'],
-			'expiredDisplay' => $meta['expired_display'],
-			'storageKey'     => 'acvs_expiration_' . $post_id . '_v' . absint( $meta['storage_version'] ),
-			'beforeClass'    => 'acvs-before-' . $post_id,
-			'afterClass'     => 'acvs-after-' . $post_id,
+			'id'               => $post_id,
+			'mode'             => $meta['mode'],
+			'duration'         => $duration,
+			'fixedTimestamp'   => $fixed_ts,
+			'action'           => $meta['action'],
+			'redirectUrl'      => $meta['redirect_url'],
+			'expiredDisplay'   => $meta['expired_display'],
+			'storageKey'       => 'acvs_expiration_' . substr( md5( $site_path ), 0, 8 ) . '_' . $storage_key,
+			'legacyStorageKey' => 'acvs_expiration_' . $storage_key,
+			'beforeClass'      => 'acvs-before-' . $post_id,
+			'afterClass'       => 'acvs-after-' . $post_id,
 		);
 
 		$units = array(
