@@ -100,10 +100,19 @@ class ACVS_Post_Type {
 		if ( ! $screen || self::POST_TYPE !== $screen->post_type ) {
 			return;
 		}
+
+		$post = 'post' === $screen->base ? get_post() : null;
+		if ( $post && 'auto-draft' !== $post->post_status ) {
+			$meta = self::get_meta( $post->ID );
+			if ( 'fixed' === $meta['mode'] && '' === self::validate_datetime( $meta['fixed_datetime'] ) ) {
+				echo '<div class="notice notice-error"><p>' . esc_html__( 'This countdown has no valid end date and time, so it is not shown on your site. Set a date and save it again.', 'arreluna-countdown-visibility-switcher' ) . '</p></div>';
+			}
+		}
+
 		if ( empty( $_GET['acvs_reset'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			return;
 		}
-		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Evergreen countdown reset applied immediately. You do not need to save this countdown again.', 'arreluna-countdown-visibility-switcher' ) . '</p></div>';
+		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Evergreen countdown reset. You do not need to save this countdown again. If your site uses a page cache, clear it so visitors get the new timer. Pages that are already open change when they are reloaded.', 'arreluna-countdown-visibility-switcher' ) . '</p></div>';
 	}
 
 	public static function render_settings_box( $post ) {
@@ -266,7 +275,7 @@ class ACVS_Post_Type {
 				<hr>
 
 				<p><strong><?php esc_html_e( 'Evergreen reset', 'arreluna-countdown-visibility-switcher' ); ?></strong></p>
-				<p class="description"><?php esc_html_e( 'Use this only when you want every visitor to start a new evergreen countdown. It changes the internal browser storage key version immediately; you do not need to save the countdown afterwards.', 'arreluna-countdown-visibility-switcher' ); ?></p>
+				<p class="description"><?php esc_html_e( 'Use this only when you want every visitor to start a new evergreen countdown. It changes the internal browser storage key version, which visitors receive the next time they load the page. If your site uses a page cache, clear it after resetting.', 'arreluna-countdown-visibility-switcher' ); ?></p>
 				<p class="description"><strong><?php esc_html_e( 'Important:', 'arreluna-countdown-visibility-switcher' ); ?></strong> <?php esc_html_e( 'Save your changes before resetting. Resetting does not save the countdown settings.', 'arreluna-countdown-visibility-switcher' ); ?></p>
 				<p class="description"><strong><?php esc_html_e( 'Current version:', 'arreluna-countdown-visibility-switcher' ); ?></strong> <?php echo esc_html( absint( $meta['storage_version'] ) ); ?></p>
 				<p><a href="<?php echo esc_url( $reset_url ); ?>" class="button" onclick="return confirm('<?php echo esc_js( __( 'This will reset the evergreen countdown immediately. Unsaved changes on this edit screen will not be saved. Save the countdown first if you changed any settings. Continue?', 'arreluna-countdown-visibility-switcher' ) ); ?>');"><?php esc_html_e( 'Reset evergreen timer now', 'arreluna-countdown-visibility-switcher' ); ?></a></p>
@@ -277,7 +286,17 @@ class ACVS_Post_Type {
 
 	protected static function sanitize_fixed_datetime( $value ) {
 		$value = sanitize_text_field( wp_unslash( $value ) );
-		return preg_match( '/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/', $value ) ? $value : '';
+		return self::validate_datetime( $value );
+	}
+
+	/**
+	 * Returns the value if it is a real date and time (Y-m-d\TH:i), or an empty string.
+	 */
+	public static function validate_datetime( $value ) {
+		if ( ! preg_match( '/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/D', (string) $value, $m ) ) {
+			return '';
+		}
+		return checkdate( (int) $m[2], (int) $m[3], (int) $m[1] ) && $m[4] < 24 && $m[5] < 60 ? $value : '';
 	}
 
 	protected static function sanitize_redirect_url( $value ) {
@@ -369,7 +388,7 @@ class ACVS_Post_Type {
 		$meta = self::get_meta( $post->ID );
 		if ( 'evergreen' === $meta['mode'] ) {
 			$url = wp_nonce_url( admin_url( 'admin-post.php?action=acvs_reset_countdown&post_id=' . absint( $post->ID ) ), 'acvs_reset_' . absint( $post->ID ) );
-			$actions['acvs_reset'] = '<a href="' . esc_url( $url ) . '" onclick="return confirm(\'' . esc_js( __( 'This will reset the evergreen countdown immediately for all visitors. Continue?', 'arreluna-countdown-visibility-switcher' ) ) . '\')">' . esc_html__( 'Reset evergreen timer', 'arreluna-countdown-visibility-switcher' ) . '</a>';
+			$actions['acvs_reset'] = '<a href="' . esc_url( $url ) . '" onclick="return confirm(\'' . esc_js( __( 'This will reset the evergreen countdown for all visitors the next time they load the page. If your site uses a page cache, clear it afterwards. Continue?', 'arreluna-countdown-visibility-switcher' ) ) . '\')">' . esc_html__( 'Reset evergreen timer', 'arreluna-countdown-visibility-switcher' ) . '</a>';
 		}
 		return $actions;
 	}

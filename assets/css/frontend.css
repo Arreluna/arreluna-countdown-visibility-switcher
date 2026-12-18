@@ -7,7 +7,6 @@
 .acvs-countdown__wrapper {
 	display: flex;
 	justify-content: center;
-	gap: var(--acvs-gap, 16px);
 	flex-wrap: wrap;
 }
 
@@ -16,77 +15,94 @@
 	flex-direction: column;
 	justify-content: center;
 	gap: 10px;
-	background-color: var(--acvs-block-bg, #fff);
-	color: var(--acvs-block-color, #000);
 	padding: 10px 10px 0;
-	border-radius: var(--acvs-radius, 7px);
 	text-align: center;
-	width: var(--acvs-block-width, 120px);
-	height: var(--acvs-block-height, 120px);
 	box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
-	font-family: var(--acvs-font-family, inherit);
 	font-weight: 600;
 	transition: background-color 0.3s ease, color 0.3s ease;
 	box-sizing: border-box;
 }
 
 .acvs-countdown__number {
-	font-size: var(--acvs-number-size, 28px);
 	font-weight: 700;
 	display: block;
 	line-height: 1.1;
 }
 
 .acvs-countdown__label {
-	font-size: var(--acvs-label-size, 14px);
 	text-transform: uppercase;
 	letter-spacing: 0.5px;
 	font-weight: 400;
-}
-
-.acvs-countdown--expired .acvs-countdown__block {
-	background-color: var(--acvs-expired-bg, #eae6d9);
-	color: var(--acvs-expired-color, #000);
 }
 
 .acvs-countdown--hidden {
 	display: none !important;
 }
 
-[class*="acvs-after-"] {
-	display: none;
+/* "After" content stays hidden until frontend.js adds .acvs-is-visible. */
+body:not(.acvs-builder-edit) [class*="acvs-after-"]:not(.acvs-is-visible) {
+	display: none !important;
 }
 
+/*
+ * Values from Countdowns > Styles. They use !important so themes cannot override
+ * them, so the responsive rules below need it too.
+ */
+.acvs-countdown .acvs-countdown__wrapper {
+	gap: var(--acvs-gap, 16px) !important;
+}
+
+.acvs-countdown .acvs-countdown__block {
+	background-color: var(--acvs-block-bg, #fff) !important;
+	color: var(--acvs-block-color, #000) !important;
+	border-radius: var(--acvs-radius, 7px) !important;
+	width: var(--acvs-block-width, 120px) !important;
+	height: var(--acvs-block-height, 120px) !important;
+	font-family: var(--acvs-font-family, inherit) !important;
+}
+
+.acvs-countdown .acvs-countdown__number {
+	font-size: var(--acvs-number-size, 28px) !important;
+}
+
+.acvs-countdown .acvs-countdown__label {
+	font-size: var(--acvs-label-size, 14px) !important;
+}
+
+.acvs-countdown.acvs-countdown--expired .acvs-countdown__block {
+	background-color: var(--acvs-expired-bg, #eae6d9) !important;
+	color: var(--acvs-expired-color, #000) !important;
+}
 
 @media (max-width: 768px) {
-	.acvs-countdown__block {
-		width: min(var(--acvs-block-width, 120px), 90px);
-		height: min(var(--acvs-block-height, 120px), 90px);
+	.acvs-countdown .acvs-countdown__block {
+		width: min(var(--acvs-block-width, 120px), 90px) !important;
+		height: min(var(--acvs-block-height, 120px), 90px) !important;
 		gap: 5px;
 	}
 
-	.acvs-countdown__label {
-		font-size: min(var(--acvs-label-size, 14px), 13px);
+	.acvs-countdown .acvs-countdown__label {
+		font-size: min(var(--acvs-label-size, 14px), 13px) !important;
 	}
 }
 
 @media (max-width: 480px) {
-	.acvs-countdown__wrapper {
-		gap: 10px;
+	.acvs-countdown .acvs-countdown__wrapper {
+		gap: min(var(--acvs-gap, 16px), 10px) !important;
 	}
 
-	.acvs-countdown__block {
-		width: 70px;
-		height: 70px;
+	.acvs-countdown .acvs-countdown__block {
+		width: min(var(--acvs-block-width, 120px), 70px) !important;
+		height: min(var(--acvs-block-height, 120px), 70px) !important;
 		gap: 0;
 		padding: 0;
 	}
 
-	.acvs-countdown__number {
-		font-size: min(var(--acvs-number-size, 28px), 26px);
+	.acvs-countdown .acvs-countdown__number {
+		font-size: min(var(--acvs-number-size, 28px), 26px) !important;
 	}
 
-	.acvs-countdown__label {
-		font-size: min(var(--acvs-label-size, 14px), 11px);
+	.acvs-countdown .acvs-countdown__label {
+		font-size: min(var(--acvs-label-size, 14px), 11px) !important;
 	}
 }

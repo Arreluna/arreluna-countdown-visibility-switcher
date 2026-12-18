@@ -6,6 +6,7 @@
 		var action = document.getElementById( 'acvs_action' ).value;
 		document.querySelectorAll( '.acvs-field-evergreen' ).forEach( function ( el ) { el.style.display = mode === 'evergreen' ? 'table-row' : 'none'; } );
 		document.querySelectorAll( '.acvs-field-fixed' ).forEach( function ( el ) { el.style.display = mode === 'fixed' ? 'table-row' : 'none'; } );
+		document.getElementById( 'acvs_fixed_datetime' ).required = mode === 'fixed';
 		document.querySelectorAll( '.acvs-field-redirect' ).forEach( function ( el ) { el.style.display = action === 'redirect' ? 'table-row' : 'none'; } );
 		document.querySelectorAll( '.acvs-field-visibility' ).forEach( function ( el ) { el.style.display = action === 'visibility' ? 'table-row' : 'none'; } );
 		document.querySelectorAll( '.acvs-mode-help-evergreen' ).forEach( function ( el ) { el.style.display = mode === 'evergreen' ? 'block' : 'none'; } );

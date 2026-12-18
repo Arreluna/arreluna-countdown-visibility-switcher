@@ -4,7 +4,7 @@ Tags: countdown, redirect, timer, shortcode, visibility
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://checkout.arreluna.com/acvs-donation/
@@ -40,7 +40,7 @@ If you do not want to switch content, you can configure the countdown to redirec
 * Per-countdown unit settings: days, hours, minutes, seconds.
 * Per-countdown labels for each time unit.
 * Global frontend style settings.
-* Evergreen reset tool that restarts a countdown for everyone by incrementing the internal browser storage version.
+* Evergreen reset tool that restarts a countdown for all visitors the next time they load the page.
 * No external services and no visitor tracking.
 
 == How it works ==
@@ -116,7 +116,9 @@ Evergreen countdowns are stored in the visitor's browser localStorage. If a visi
 
 = Can I reset a countdown for everyone? =
 
-Yes. Edit an evergreen countdown and use the reset button. The plugin increments the internal storage version, creating a new browser storage key for that countdown.
+Yes. Edit an evergreen countdown and use the reset button. The plugin increments the internal storage version, creating a new browser storage key for that countdown. Each visitor gets the new timer the next time they load the page; a page that is already open keeps the old one until it is reloaded.
+
+If your site uses a page cache, clear it after the reset. Otherwise visitors can keep receiving the old version of the page.
 
 Save any countdown setting changes before using the reset button. Resetting an evergreen countdown does not save unsaved changes on the edit screen.
 
@@ -125,6 +127,8 @@ The reset option is not shown for fixed-date countdowns because fixed-date count
 = Does this work with page cache? =
 
 Yes. Countdown state is handled in JavaScript in the visitor's browser, so the plugin is compatible with most static page cache setups.
+
+Countdown settings are part of the page HTML. After changing or resetting a countdown, clear your page cache so visitors receive the new settings.
 
 = Can I use a fixed deadline instead of an evergreen timer? =
 
@@ -137,6 +141,26 @@ Yes. Choose Redirect immediately to a URL under Action when expired and enter a 
 = What happens if the redirect URL is the current page? =
 
 The plugin will not redirect again. It hides the expired countdown to avoid a redirect loop.
+
+= Does this protect the hidden content? =
+
+No. The plugin controls what visitors see, not what they can access. Hidden content is still part of the page HTML, and the time is checked with the clock of the visitor's device. If an offer must really end at a given time, also set that limit where it is sold, for example with an expiring coupon.
+
+= What happens if I hide a unit, such as days? =
+
+Its time is added to the next smaller visible unit. For example, a 48-hour countdown without days starts at 48 hours.
+
+= What happens if a fixed-date countdown has no date? =
+
+The countdown is not shown and never counts as expired: the "before" content stays visible and the "after" content stays hidden. The edit screen shows a notice until you set a valid date.
+
+= Can I use a countdown in content that loads later, such as a popup? =
+
+Yes. If the countdown is added to the page after it has loaded, call `window.acvsInitCountdowns()` in JavaScript to start it. Countdowns that are already running are not affected.
+
+= What happens to my countdowns if I delete the plugin? =
+
+Deleting the plugin from the Plugins screen permanently deletes all countdowns and style settings, on every site of a multisite network. Deactivating it keeps everything.
 
 = Can I use this with page builders? =
 
@@ -165,6 +189,18 @@ For evergreen countdowns, the plugin stores the expiration timestamp in the visi
 
 == Changelog ==
 
+= 1.1.0 =
+* Fixed: the time of hidden units is now added to the next smaller visible unit, so a 48-hour countdown without days no longer starts at 00:00:00.
+* Fixed: content shown after expiration keeps its own layout (flex, grid, inline-block) instead of being forced to block.
+* Fixed: the mobile styles now apply. On small screens, blocks shrink to 90px and 70px unless you set a smaller size.
+* Fixed: a fixed-date countdown without a valid date no longer expires immediately. The date is now required, and the edit screen warns if it is missing.
+* Fixed: countdowns start even if an optimization plugin delays JavaScript until after the page has loaded.
+* Fixed: page builder edit mode is only detected for logged-in users who can edit posts.
+* Changed: deleting the plugin now also deletes its countdowns, on all sites of a multisite network.
+* Improved: screen readers no longer announce the countdown every second.
+* Improved: before/after content is only updated when the countdown expires, not every second.
+* Improved: clearer information about resets and page cache, and updated translation template.
+
 = 1.0.1 =
 * Show all before/after content in page builder edit modes (Elementor, Divi, Beaver Builder, and others).
 
@@ -172,6 +208,9 @@ For evergreen countdowns, the plugin stores the expiration timestamp in the visi
 * Initial public release.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Fixes hidden units, mobile styles, content layout and incomplete fixed dates. Clear your page cache after updating.
 
 = 1.0.1 =
 Fixes content visibility in page builder editors.

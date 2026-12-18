@@ -9,6 +9,7 @@ class ACVS_Assets {
 
 	public static function init() {
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'register_frontend_assets' ) );
+		add_filter( 'body_class', array( __CLASS__, 'body_class' ) );
 	}
 
 	public static function register_frontend_assets() {
@@ -30,17 +31,27 @@ class ACVS_Assets {
 		self::$enqueued = true;
 
 		if ( ! self::$inline_added ) {
-			$inline = self::inline_css();
-			if ( self::is_builder_edit_mode() ) {
-				$inline .= '[class*="acvs-before-"],[class*="acvs-after-"]{display:block!important;}';
-			}
-			wp_add_inline_style( 'acvs-frontend', $inline );
+			wp_add_inline_style( 'acvs-frontend', self::inline_css() );
 			self::$inline_added = true;
 		}
 	}
 
+	/**
+	 * Marks builder edit screens so the stylesheet leaves the "after" content visible.
+	 */
+	public static function body_class( $classes ) {
+		if ( self::is_builder_edit_mode() ) {
+			$classes[] = 'acvs-builder-edit';
+		}
+		return $classes;
+	}
+
 	private static function is_builder_edit_mode(): bool {
-		// phpcs:disable WordPress.Security.NonceVerification.Recommended
+		// The URL parameters below can be added by anyone, so only trust them for editors.
+		if ( ! current_user_can( 'edit_posts' ) ) {
+			return false;
+		}
+
 		$params = array(
 			'et_fb',             // Divi
 			'fl_builder',        // Beaver Builder
@@ -54,9 +65,8 @@ class ACVS_Assets {
 			'zion-builder',      // Zion Builder
 			'seed_builder',      // SeedProd
 		);
-		// phpcs:enable
 		foreach ( $params as $param ) {
-			if ( isset( $_GET[ $param ] ) ) {
+			if ( isset( $_GET[ $param ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only check.
 				return true;
 			}
 		}
@@ -79,7 +89,7 @@ class ACVS_Assets {
 		$number_font_size = absint( $options['number_font_size'] );
 		$label_font_size  = absint( $options['label_font_size'] );
 
-		$css  = ':root{' .
+		$css = ':root{' .
 			'--acvs-font-family:' . $font_family . ';' .
 			'--acvs-block-bg:' . $block_bg . ';' .
 			'--acvs-block-color:' . $block_color . ';' .
@@ -91,22 +101,6 @@ class ACVS_Assets {
 			'--acvs-gap:' . $gap . 'px;' .
 			'--acvs-number-size:' . $number_font_size . 'px;' .
 			'--acvs-label-size:' . $label_font_size . 'px;' .
-		'}';
-
-		$css .= '.acvs-countdown .acvs-countdown__wrapper{gap:' . $gap . 'px !important;}';
-		$css .= '.acvs-countdown .acvs-countdown__block{' .
-			'background-color:' . $block_bg . ' !important;' .
-			'color:' . $block_color . ' !important;' .
-			'border-radius:' . $border_radius . 'px !important;' .
-			'width:' . $block_width . 'px !important;' .
-			'height:' . $block_height . 'px !important;' .
-			'font-family:' . $font_family . ' !important;' .
-		'}';
-		$css .= '.acvs-countdown .acvs-countdown__number{font-size:' . $number_font_size . 'px !important;}';
-		$css .= '.acvs-countdown .acvs-countdown__label{font-size:' . $label_font_size . 'px !important;}';
-		$css .= '.acvs-countdown.acvs-countdown--expired .acvs-countdown__block{' .
-			'background-color:' . $expired_bg . ' !important;' .
-			'color:' . $expired_color . ' !important;' .
 		'}';
 
 		return $css;

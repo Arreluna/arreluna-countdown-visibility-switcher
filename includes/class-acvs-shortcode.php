@@ -34,14 +34,14 @@ class ACVS_Shortcode {
 		}
 
 		$fixed_ts = 0;
-		if ( 'fixed' === $meta['mode'] && ! empty( $meta['fixed_datetime'] ) ) {
-			$tz = wp_timezone();
-			try {
-				$dt       = new DateTimeImmutable( $meta['fixed_datetime'], $tz );
-				$fixed_ts = $dt->getTimestamp() * 1000;
-			} catch ( Exception $e ) {
-				$fixed_ts = 0;
+		if ( 'fixed' === $meta['mode'] ) {
+			$fixed_datetime = ACVS_Post_Type::validate_datetime( $meta['fixed_datetime'] );
+			if ( '' === $fixed_datetime ) {
+				// Incomplete setup: the styles are already enqueued, so "after" content stays hidden.
+				return current_user_can( 'edit_post', $post_id ) ? '<!-- ACVS countdown has no valid end date. -->' : '';
 			}
+			$dt       = new DateTimeImmutable( $fixed_datetime, wp_timezone() );
+			$fixed_ts = $dt->getTimestamp() * 1000;
 		}
 
 		$config = array(
@@ -66,7 +66,7 @@ class ACVS_Shortcode {
 
 		ob_start();
 		?>
-		<div class="acvs-countdown" data-acvs-config="<?php echo esc_attr( wp_json_encode( $config ) ); ?>" aria-live="polite">
+		<div class="acvs-countdown" data-acvs-config="<?php echo esc_attr( wp_json_encode( $config ) ); ?>" role="timer">
 			<div class="acvs-countdown__wrapper">
 				<?php foreach ( $units as $key => $unit ) : ?>
 					<?php if ( $unit['show'] ) : ?>
